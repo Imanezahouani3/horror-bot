@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Faqih's Verdict — Sijjin Gate</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#020608;--teal:#0d4a4a;--teal-b:#0f6b6b;--teal-d:#062828;
+  --gold:#c9a96e;--gold-d:#7a5c2a;--gold-l:#e8c88a;
+  --blood:#b8172a;--blood-b:#e0253a;
+  --parch:#ede5d8;--parch2:#c8baa8;--parch3:#9e8e7e;--ash:#4a4e50;
+  --serif:'Crimson Pro',Georgia,serif;--mono:'Space Mono',monospace;--disp:'UnifrakturMaguntia',cursive;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var(--serif)}
+#gc{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 15%,rgba(0,0,0,0.97) 100%)}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#blood-flash{position:fixed;inset:0;z-index:3;pointer-events:none;background:rgba(10,50,50,0);transition:background 0.15s}
+#static-n{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E")}
+
+body{cursor:none}
+#cur{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-50%)}
+#cur-dot{width:5px;height:5px;background:var(--teal-b);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:background 0.5s,transform 0.15s}
+#cur-ring{width:24px;height:24px;border:1px solid rgba(15,107,107,0.35);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:all 0.3s}
+
+/* ══ SPLASH ══ */
+#splash{position:fixed;inset:0;z-index:100;background:#01060a;display:flex;align-items:center;justify-content:center;cursor:none;overflow:hidden}
+#splash.out{animation:sOut 1.8s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
+@keyframes sOut{0%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(1.14)}}
+#sc{position:absolute;inset:0;width:100%;height:100%}
+#s-vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 18%,rgba(0,0,0,0.97) 100%);pointer-events:none}
+#s-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#s-eye{width:150px;height:150px;margin-bottom:24px}
+#s-title{font-family:var(--disp);font-size:48px;color:var(--teal-b);letter-spacing:4px;opacity:0;transform:translateY(14px);transition:opacity 1.1s,transform 1.1s;text-shadow:0 0 40px rgba(15,107,107,0.7),0 0 80px rgba(15,107,107,0.25);text-align:center;line-height:1.15}
+#s-title.v{opacity:1;transform:none}
+#s-sub{font-family:var(--mono);font-size:8px;letter-spacing:5px;color:rgba(15,107,107,0.4);text-transform:uppercase;margin-top:10px;opacity:0;transition:opacity 1s 0.5s}
+#s-sub.v{opacity:1}
+#s-div{width:0;height:1px;background:linear-gradient(90deg,transparent,rgba(15,107,107,0.4),transparent);margin:20px 0;transition:width 1.2s 0.9s}
+#s-div.v{width:220px}
+#s-desc{font-family:var(--serif);font-size:14px;color:rgba(180,200,200,0.4);font-style:italic;text-align:center;max-width:320px;line-height:1.9;opacity:0;transition:opacity 1s 1.5s}
+#s-desc.v{opacity:1}
+#s-arabic{font-size:22px;color:rgba(201,169,110,0.25);margin-top:8px;letter-spacing:4px;opacity:0;transition:opacity 1s 1.9s;font-family:var(--serif)}
+#s-arabic.v{opacity:1}
+#s-hint{font-family:var(--mono);font-size:9px;letter-spacing:5px;color:rgba(15,107,107,0);text-transform:uppercase;margin-top:22px;transition:color 1s 2.4s;animation:hP 3s ease-in-out infinite 3s}
+#s-hint.v{color:rgba(15,107,107,0.5)}
+@keyframes hP{0%,100%{opacity:0.2}50%{opacity:1}}
+
+/* ══ SHELL ══ */
+#shell{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:16px}
+
+/* PROGRESS */
+#prog-wrap{width:min(660px,94vw);display:flex;flex-direction:column;gap:6px}
+#prog-info{display:flex;justify-content:space-between;align-items:center}
+#prog-num{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:rgba(15,107,107,0.4)}
+#affliction-wrap{display:flex;align-items:center;gap:6px}
+#aff-label{font-family:var(--mono);font-size:7px;letter-spacing:2px;color:rgba(15,107,107,0.25);text-transform:uppercase}
+#aff-track{width:60px;height:2px;background:rgba(15,107,107,0.1);border-radius:1px;overflow:hidden}
+#aff-fill{height:100%;width:0%;background:var(--teal-b);border-radius:1px;transition:width 0.6s ease}
+#prog-track{width:100%;height:2px;background:rgba(15,107,107,0.08);border-radius:1px;overflow:hidden}
+#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#062828,#0d4a4a,#0f6b6b);border-radius:1px;transition:width 0.4s cubic-bezier(.23,1,.32,1)}
+
+/* CARD */
+#card{width:min(660px,94vw);background:rgba(1,6,10,0.92);border:1px solid rgba(15,107,107,0.18);border-radius:3px 18px 18px 3px;backdrop-filter:blur(18px);box-shadow:0 8px 60px rgba(0,0,0,0.85);overflow:hidden;transition:border-color 0.8s,box-shadow 0.8s}
+#card.afflicted{border-color:rgba(15,107,107,0.4);box-shadow:0 8px 60px rgba(0,0,0,0.9),0 0 50px rgba(10,60,60,0.15)}
+
+/* HEADER */
+#card-hdr{padding:14px 22px 12px;border-bottom:1px solid rgba(15,107,107,0.1);display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(15,107,107,0.05),transparent)}
+#h-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-b);box-shadow:0 0 8px var(--teal-b);flex-shrink:0;animation:hDot 3s ease-in-out infinite}
+@keyframes hDot{0%,100%{box-shadow:0 0 5px var(--teal-b)}50%{box-shadow:0 0 14px var(--teal-b),0 0 28px rgba(15,107,107,0.5)}}
+#h-name{font-family:var(--disp);font-size:18px;color:var(--teal-b);letter-spacing:2px}
+#h-sub{font-family:var(--mono);font-size:7px;letter-spacing:3px;color:var(--teal-d);text-transform:uppercase;margin-top:1px;color:rgba(15,107,107,0.4)}
+#h-topic{margin-left:auto;font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--ash);text-align:right;transition:color 0.5s;max-width:120px;line-height:1.4}
+
+/* FAQIH COMMENT (before question) */
+#faqih-comment{
+  margin:0 22px 0;padding:14px 18px;
+  background:rgba(15,107,107,0.05);
+  border-left:2px solid rgba(15,107,107,0.25);
+  font-family:var(--serif);font-size:14px;
+  color:rgba(180,210,210,0.55);line-height:1.8;
+  font-style:italic;display:none;
+  animation:fadeUp 0.5s ease both;
+}
+#faqih-comment.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* QUESTION */
+#q-wrap{padding:20px 24px 16px;min-height:80px}
+#q-badge{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:rgba(15,107,107,0.35);text-transform:uppercase;margin-bottom:10px}
+#q-text{font-family:var(--serif);font-size:18px;color:var(--parch);line-height:1.8;font-style:italic;transition:opacity 0.25s}
+#q-text::before{content:'— ';color:rgba(15,107,107,0.5);font-style:normal}
+#q-arabic{font-size:13px;color:rgba(201,169,110,0.3);margin-top:8px;direction:rtl;display:none;font-family:var(--serif);letter-spacing:1px}
+#q-arabic.show{display:block}
+
+/* OPTIONS */
+#opts{padding:0 20px 8px;display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:12px;background:rgba(15,107,107,0.03);border:1px solid rgba(15,107,107,0.1);border-radius:2px;padding:12px 16px;cursor:none;transition:all 0.18s;position:relative;overflow:hidden;animation:optIn 0.3s cubic-bezier(.23,1,.32,1) both}
+.opt:nth-child(1){animation-delay:0.03s}.opt:nth-child(2){animation-delay:0.09s}.opt:nth-child(3){animation-delay:0.15s}
+@keyframes optIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.opt:hover{background:rgba(15,107,107,0.08);border-color:rgba(15,107,107,0.24);transform:translateX(3px)}
+.opt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal-d);transform:scaleY(0);transition:transform 0.18s;transform-origin:bottom}
+.opt:hover::before{transform:scaleY(1)}
+.opt-l{font-family:var(--mono);font-size:10px;color:rgba(15,107,107,0.5);flex-shrink:0;transition:color 0.18s;letter-spacing:1px;margin-top:2px}
+.opt-t{font-family:var(--serif);font-size:14px;color:var(--parch2);line-height:1.5}
+.opt:hover .opt-l{color:var(--teal-b)}
+.opt.picked{background:rgba(15,107,107,0.1);border-color:rgba(15,107,107,0.3);pointer-events:none}
+.opt.picked::before{transform:scaleY(1)}
+.opt.picked .opt-l{color:var(--teal-b)}
+.opt.picked .opt-t{color:var(--parch)}
+
+/* YES/NO */
+#yn-wrap{padding:0 20px 16px;display:flex;gap:8px}
+.yn{flex:1;padding:12px;background:rgba(15,107,107,0.03);border:1px solid rgba(15,107,107,0.1);border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--ash);text-align:center;cursor:none;transition:all 0.18s;text-transform:uppercase}
+.yn:hover{background:rgba(15,107,107,0.1);border-color:rgba(15,107,107,0.28);color:var(--parch2);transform:translateY(-1px)}
+.yn.yes-btn:hover{color:var(--teal-b)}
+
+/* ══ REVEAL ══ */
+#reveal{padding:26px;display:none;flex-direction:column;gap:20px;animation:fadeUp 0.8s ease both;max-height:75vh;overflow-y:auto}
+#reveal.show{display:flex}
+#reveal::-webkit-scrollbar{width:2px}
+#reveal::-webkit-scrollbar-thumb{background:var(--teal-d)}
+
+/* Verdict seal */
+#verdict-seal{text-align:center}
+#verdict-arabic{font-family:var(--serif);font-size:26px;color:rgba(201,169,110,0.4);letter-spacing:6px;margin-bottom:4px;direction:rtl}
+#verdict-title{font-family:var(--disp);font-size:34px;letter-spacing:3px;line-height:1.2;text-align:center}
+#verdict-sub{font-family:var(--mono);font-size:8px;letter-spacing:4px;text-transform:uppercase;text-align:center;margin-top:6px;opacity:0.6}
+
+#v-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(15,107,107,0.3),transparent)}
+
+/* What is it */
+#what-is{background:rgba(15,107,107,0.04);border:1px solid rgba(15,107,107,0.1);border-radius:2px;padding:16px 20px}
+#what-label{font-family:var(--mono);font-size:7px;letter-spacing:4px;color:rgba(15,107,107,0.4);text-transform:uppercase;margin-bottom:8px}
+#what-text{font-family:var(--serif);font-size:15px;color:var(--parch);line-height:1.9;font-style:italic}
+
+/* Signs */
+#signs-wrap{display:flex;flex-direction:column;gap:8px}
+#signs-label{font-family:var(--mono);font-size:7px;letter-spacing:4px;color:rgba(201,169,110,0.4);text-transform:uppercase}
+.sign-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(15,107,107,0.06)}
+.sign-row:last-child{border:none}
+.sign-mark{font-family:var(--mono);font-size:9px;color:var(--teal-b);flex-shrink:0;margin-top:2px}
+.sign-text{font-family:var(--serif);font-size:14px;color:var(--parch2);line-height:1.6}
+
+/* Remedy */
+#remedy-wrap{background:rgba(201,169,110,0.04);border:1px solid rgba(201,169,110,0.12);border-radius:2px;padding:16px 20px}
+#remedy-label{font-family:var(--mono);font-size:7px;letter-spacing:4px;color:rgba(201,169,110,0.4);text-transform:uppercase;margin-bottom:10px}
+#remedy-text{font-family:var(--serif);font-size:15px;color:var(--gold-l);line-height:1.9;font-style:italic}
+#remedy-arabic{font-size:13px;color:rgba(201,169,110,0.25);margin-top:8px;direction:rtl;font-family:var(--serif)}
+
+/* Warning */
+#v-warning{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(15,107,107,0.35);text-align:center;text-transform:uppercase;padding:10px;border-top:1px dashed rgba(15,107,107,0.12);border-bottom:1px dashed rgba(15,107,107,0.12)}
+
+#rev-actions{display:flex;gap:10px;justify-content:center}
+.rev-btn{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;background:transparent;border:1px solid rgba(15,107,107,0.16);color:var(--ash);padding:10px 18px;border-radius:2px;cursor:none;transition:all 0.2s}
+.rev-btn:hover{color:var(--parch2);border-color:rgba(15,107,107,0.32)}
+.rev-btn.primary{border-color:rgba(201,169,110,0.2);color:rgba(201,169,110,0.6)}
+.rev-btn.primary:hover{color:var(--gold-l);border-color:rgba(201,169,110,0.4)}
+
+/* Screen effects */
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.shake{animation:shake 0.35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media(max-width:600px){#q-text{font-size:16px}.opt-t{font-size:13px}#shell{padding:12px;gap:12px}#verdict-title{font-size:26px}}
+</style>
+</head>
+<body>
+<canvas id="gc"></canvas>
+<div id="vign"></div>
+<div id="grain"></div>
+<div id="blood-flash"></div>
+<div id="static-n"></div>
+<div id="cur"><div id="cur-dot"></div><div id="cur-ring"></div></div>
+
+<audio id="snd-ambient" src="/static/assets/sounds/ambient.mp3" loop></audio>
+<audio id="snd-whisper" src="/static/assets/sounds/whisper.mp3"></audio>
+<audio id="snd-jump"    src="/static/assets/sounds/jump.mp3"></audio>
+
+<!-- SPLASH — 3ayn mzrqa -->
+<div id="splash">
+  <canvas id="sc"></canvas><div id="s-vign"></div>
+  <div id="s-c">
+    <svg id="s-eye" viewBox="0 0 150 150">
+      <defs>
+        <radialGradient id="rg1" cx="50%" cy="45%">
+          <stop offset="0%" stop-color="#1a9a9a"/>
+          <stop offset="35%" stop-color="#0d5a5a"/>
+          <stop offset="100%" stop-color="#021818"/>
+        </radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#0f8888" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#0f8888" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rg3" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="ec"><path d="M8 75 Q75 22 142 75 Q75 128 8 75"/></clipPath>
+      </defs>
+      <!-- outer glow -->
+      <ellipse cx="75" cy="75" rx="65" ry="40" fill="url(#rg2)"/>
+      <circle cx="75" cy="75" r="52" fill="url(#rg3)"/>
+      <g clip-path="url(#ec)">
+        <ellipse cx="75" cy="75" rx="67" ry="67" fill="#021010"/>
+        <!-- iris teal -->
+        <circle id="e-iris" cx="75" cy="75" r="26" fill="url(#rg1)"/>
+        <!-- iris detail rings -->
+        <circle cx="75" cy="75" r="22" fill="none" stroke="rgba(15,130,130,0.2)" stroke-width="1"/>
+        <circle cx="75" cy="75" r="17" fill="none" stroke="rgba(15,130,130,0.15)" stroke-width="0.8"/>
+        <!-- pupil -->
+        <circle id="e-pupil" cx="75" cy="75" r="11" fill="#010808"/>
+        <!-- reflection -->
+        <circle cx="66" cy="67" r="4" fill="rgba(200,255,255,0.12)"/>
+        <circle cx="82" cy="71" r="2" fill="rgba(200,255,255,0.06)"/>
+        <!-- kohl line top/bottom -->
+        <path d="M8 75 Q75 22 142 75" fill="none" stroke="rgba(5,40,40,0.9)" stroke-width="2.5"/>
+        <path d="M8 75 Q75 128 142 75" fill="none" stroke="rgba(5,40,40,0.9)" stroke-width="2.5"/>
+      </g>
+      <!-- eyelid for animation -->
+      <path id="e-lid" d="M8 75 Q75 22 142 75 Q75 75 8 75" fill="#01060a"/>
+      <!-- kohl dots (traditional) -->
+      <circle cx="8" cy="75" r="2.5" fill="rgba(15,107,107,0.4)"/>
+      <circle cx="142" cy="75" r="2.5" fill="rgba(15,107,107,0.4)"/>
+    </svg>
+    <div id="s-title">The Faqih's<br>Verdict</div>
+    <div id="s-sub">Sijjin Gate · Moroccan Spiritual Diagnosis</div>
+    <div id="s-div"></div>
+    <div id="s-desc">The old man has seen thousands.<br>He will ask. You will answer. He will know.</div>
+    <div id="s-arabic">الفقيه يسألك</div>
+    <div id="s-hint">click to be examined</div>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div id="shell">
+  <div id="prog-wrap">
+    <div id="prog-info">
+      <div id="prog-num">0 / 70</div>
+      <div id="affliction-wrap">
+        <div id="aff-label">Affliction</div>
+        <div id="aff-track"><div id="aff-fill"></div></div>
+      </div>
+    </div>
+    <div id="prog-track"><div id="prog-fill"></div></div>
+  </div>
+
+  <div id="card">
+    <div id="card-hdr">
+      <div id="h-dot"></div>
+      <div><div id="h-name">The Faqih</div><div id="h-sub">الفقيه · Spiritual Examiner</div></div>
+      <div id="h-topic">The Body</div>
+    </div>
+    <div id="faqih-comment"></div>
+    <div id="q-wrap">
+      <div id="q-badge">Question 01</div>
+      <div id="q-text">…</div>
+      <div id="q-arabic"></div>
+    </div>
+    <div id="opts"></div>
+    <div id="yn-wrap" style="display:none">
+      <div class="yn yes-btn" id="yn-yes">Yes — نعم</div>
+      <div class="yn" id="yn-no">No — لا</div>
+    </div>
+
+    <div id="reveal">
+      <div id="verdict-seal">
+        <div id="verdict-arabic"></div>
+        <div id="verdict-title">—</div>
+        <div id="verdict-sub"></div>
+      </div>
+      <div id="v-divider"></div>
+      <div id="what-is">
+        <div id="what-label">What this means</div>
+        <div id="what-text"></div>
+      </div>
+      <div id="signs-wrap">
+        <div id="signs-label">Signs found in your answers</div>
+        <div id="signs-list"></div>
+      </div>
+      <div id="remedy-wrap">
+        <div id="remedy-label">The Remedy — الدواء</div>
+        <div id="remedy-text"></div>
+        <div id="remedy-arabic"></div>
+      </div>
+      <div id="v-warning"></div>
+      <div id="rev-actions">
+        <button class="rev-btn" id="btn-restart">— New Reading —</button>
+        <button class="rev-btn primary" id="btn-share">Copy Verdict 🩸</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ CURSOR ══ */
+const cur=document.getElementById('cur');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;cur.style.left=cx+'px';cur.style.top=cy+'px';});
+(function aC(){rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;document.getElementById('cur-ring').style.left=rx+'px';document.getElementById('cur-ring').style.top=ry+'px';requestAnimationFrame(aC);})();
+
+/* ══ SONS ══ */
+const sndA=document.getElementById('snd-ambient'),sndW=document.getElementById('snd-whisper'),sndJ=document.getElementById('snd-jump');
+function playW(){try{sndW.currentTime=0;sndW.volume=0.4;sndW.play().catch(()=>{});}catch(e){}}
+function playJ(){try{sndJ.currentTime=0;sndJ.volume=0.6;sndJ.play().catch(()=>{});}catch(e){}}
+function playClick(){try{sndW.currentTime=0;sndW.volume=0.1;sndW.play().catch(()=>{});}catch(e){}}
+function startAmb(){try{sndA.volume=0.15;sndA.play().catch(()=>{});}catch(e){}}
+
+/* ══ SCENE — Moroccan riad with teal/green atmosphere ══ */
+(function Scene(){
+  const cv=document.getElementById('gc'),ctx=cv.getContext('2d');
+  let W,H,T=0;const G=window.G={level:0,flicker:false};
+  function rsz(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rsz();addEventListener('resize',rsz);
+  const SIGILS=['☽','ۿ','ؠ','⁂','✦','﷽','☩','ؑ'];
+  const sigs=Array.from({length:14},(_,i)=>({x:Math.random(),y:1.1+Math.random(),sp:0.00018+Math.random()*0.00025,sz:11+Math.random()*15,ch:SIGILS[i%SIGILS.length],ph:Math.random()*Math.PI*2,dr:(Math.random()-0.5)*0.00008}));
+  function draw(){
+    const mid=W/2,midy=H/2,lv=G.level,fm=G.flicker?0.4+Math.random()*0.6:1;
+    ctx.fillStyle='rgb(1,5,8)';ctx.fillRect(0,0,W,H);
+    // Teal-green ambient glow
+    const g=ctx.createRadialGradient(mid,midy*0.85,0,mid,midy*0.85,W*0.5);
+    g.addColorStop(0,`rgba(${8+lv*0.3},${40+lv*0.5},${40+lv*0.5},${0.1*fm})`);
+    g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // Arches with teal tones
+    for(let a=6;a>=1;a--){
+      const p=a/6,sc=Math.pow(p,1.55),aw=W*0.5*sc,ah=H*0.55*sc,ax=mid-aw/2,ay=midy-ah*0.6;
+      if(a===6){
+        [[0,ax],[W,ax+aw]].forEach(([x1,x2])=>{
+          const g2=ctx.createLinearGradient(x1,0,x2,0);
+          g2.addColorStop(0,'rgba(0,1,2,1)');g2.addColorStop(1,`rgba(${3+lv*0.1},${12+lv*0.2},${12+lv*0.2},1)`);
+          ctx.beginPath();ctx.moveTo(x1,0);ctx.lineTo(x2,ay+ah*0.2);ctx.lineTo(x2,ay+ah);ctx.lineTo(x1,H);ctx.closePath();ctx.fillStyle=g2;ctx.fill();
+        });
+        const fg=ctx.createLinearGradient(0,H,0,ay+ah);fg.addColorStop(0,'rgba(0,2,2,1)');fg.addColorStop(1,`rgba(2,${8+lv*0.15},${8+lv*0.15},1)`);
+        ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(ax,ay+ah);ctx.lineTo(ax+aw,ay+ah);ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=fg;ctx.fill();
+        ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(ax,ay+ah*0.2);ctx.lineTo(ax+aw,ay+ah*0.2);ctx.lineTo(W,0);ctx.closePath();ctx.fillStyle='rgba(0,0,1,1)';ctx.fill();
+      }
+      const al=(1-p)*0.22*fm;
+      ctx.save();ctx.strokeStyle=`rgba(${10+lv*0.2},${60+lv*0.3},${60+lv*0.3},${al})`;ctx.lineWidth=0.5;
+      ctx.beginPath();ctx.moveTo(ax,ay+ah);ctx.lineTo(ax,ay+ah*0.35);ctx.bezierCurveTo(ax,ay,ax+aw*0.28,ay-ah*0.1,mid,ay-ah*0.14);ctx.bezierCurveTo(ax+aw*0.72,ay-ah*0.1,ax+aw,ay,ax+aw,ay+ah*0.35);ctx.lineTo(ax+aw,ay+ah);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(ax,ay+ah*0.35);ctx.lineTo(ax+aw,ay+ah*0.35);ctx.stroke();
+      // Zellige pattern hint at high levels
+      if(a<=2&&lv>40){
+        const za=((lv-40)/60)*0.06*fm;
+        for(let z=0;z<3;z++){ctx.beginPath();ctx.arc(ax+aw*0.3+z*aw*0.2,ay+ah*0.6,aw*0.04,0,Math.PI*2);ctx.strokeStyle=`rgba(201,169,110,${za})`;ctx.lineWidth=0.4;ctx.stroke();}
+      }
+      ctx.restore();
+    }
+    // Incense smoke at high levels
+    if(lv>30){
+      for(let s=0;s<3;s++){
+        const sx=mid+(s-1)*W*0.08,sy=midy+H*0.15;
+        const smokeA=((lv-30)/70)*0.06*fm;
+        ctx.beginPath();ctx.moveTo(sx,sy);
+        ctx.bezierCurveTo(sx+Math.sin(T*0.001+s)*20,sy-H*0.1,sx-Math.sin(T*0.0008+s)*25,sy-H*0.2,sx+Math.sin(T*0.0006+s)*15,sy-H*0.3);
+        ctx.strokeStyle=`rgba(201,169,110,${smokeA})`;ctx.lineWidth=1.5;ctx.stroke();
+      }
+    }
+    sigs.forEach(s=>{
+      s.y-=s.sp;s.x+=s.dr;if(s.y<-0.1){s.y=1.1;s.x=Math.random();}
+      const a=Math.sin(T*0.0005+s.ph)*0.02+0.013;
+      ctx.globalAlpha=a;ctx.font=`${s.sz}px serif`;
+      ctx.fillStyle=`rgba(${15+lv*0.3},${107+lv*0.5},${107+lv*0.3},1)`;
+      ctx.fillText(s.ch,s.x*W,s.y*H);
+    });
+    ctx.globalAlpha=1;
+  }
+  function loop(ts){T=ts;ctx.clearRect(0,0,W,H);draw();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+  window.setLevel=function(v){G.level=v;};
+  window.flashTeal=function(){
+    document.getElementById('blood-flash').style.background='rgba(8,50,50,0.4)';
+    document.getElementById('static-n').style.opacity='0.12';G.flicker=true;
+    setTimeout(()=>{document.getElementById('blood-flash').style.background='rgba(0,0,0,0)';document.getElementById('static-n').style.opacity='0';G.flicker=false;},300);
+  };
+})();
+
+/* ══ SPLASH ══ */
+(function Splash(){
+  const sp=document.getElementById('splash'),sc=document.getElementById('sc'),sctx=sc.getContext('2d');
+  const eLid=document.getElementById('e-lid'),eIris=document.getElementById('e-iris'),ePupil=document.getElementById('e-pupil');
+  let sW,sH,veins=[],parts=[],sf=0,opened=false,mx=0,my=0,blT=0;
+  function rsz(){sW=sc.width=sp.offsetWidth;sH=sc.height=sp.offsetHeight;}rsz();addEventListener('resize',rsz);
+  class V{constructor(){this.reset()}reset(){this.pts=[];this.x=Math.random()*sW;this.y=Math.random()*sH;this.a=Math.random()*Math.PI*2;this.len=0;this.max=80+Math.random()*130;this.sp=0.8+Math.random()*1.1;this.w=0.3+Math.random()*0.4;this.alive=true;this.al=0;}tick(){if(!this.alive){this.al-=0.007;if(this.al<=0)this.reset();return;}this.a+=(Math.random()-0.5)*0.12;this.x+=Math.cos(this.a)*this.sp;this.y+=Math.sin(this.a)*this.sp;this.pts.push({x:this.x,y:this.y});this.len+=this.sp;this.al=Math.min(this.al+0.016,0.18);if(this.len>=this.max)this.alive=false;}draw(){if(this.pts.length<2)return;sctx.beginPath();sctx.moveTo(this.pts[0].x,this.pts[0].y);for(let i=1;i<this.pts.length;i++)sctx.lineTo(this.pts[i].x,this.pts[i].y);sctx.strokeStyle=`rgba(12,100,100,${this.al})`;sctx.lineWidth=this.w;sctx.stroke();}}
+  class P{constructor(){this.reset()}reset(){this.x=Math.random()*sW;this.y=sH+8;this.vx=(Math.random()-0.5)*0.4;this.vy=-Math.random()*0.55-0.08;this.l=0;this.m=120+Math.random()*160;this.r=Math.random()*1.2+0.2;}tick(){this.x+=this.vx;this.y+=this.vy;this.l++;if(this.l>this.m)this.reset();}draw(){const a=Math.sin((this.l/this.m)*Math.PI)*0.35;sctx.beginPath();sctx.arc(this.x,this.y,this.r,0,Math.PI*2);sctx.fillStyle=`rgba(10,100,100,${a})`;sctx.fill();}}
+  for(let i=0;i<12;i++){const v=new V();v.len=Math.random()*v.max;veins.push(v);}
+  for(let i=0;i<45;i++){const p=new P();p.y=Math.random()*sH;parts.push(p);}
+  sp.addEventListener('mousemove',e=>{const r=sp.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  function loop(){
+    sctx.clearRect(0,0,sW,sH);sf++;
+    if(sf%3===0&&Math.random()<0.3){veins.push(new V());if(veins.length>24)veins.shift();}
+    veins.forEach(v=>{v.tick();v.draw();});parts.forEach(p=>{p.tick();p.draw();});
+    if(opened){
+      const dx=mx-sW/2,dy=my-sH/2-45,dist=Math.sqrt(dx*dx+dy*dy),max=12;
+      const nx=dist>0?(dx/dist)*Math.min(dist*0.12,max):0,ny=dist>0?(dy/dist)*Math.min(dist*0.12,max):0;
+      eIris.setAttribute('cx',75+nx);eIris.setAttribute('cy',75+ny);ePupil.setAttribute('cx',75+nx*1.3);ePupil.setAttribute('cy',75+ny*1.3);
+      blT++;if(blT>220+Math.random()*260){blT=0;eLid.style.transition='opacity 0.05s';eLid.style.opacity='1';setTimeout(()=>{eLid.style.transition='opacity 0.13s';eLid.style.opacity='0';},80);}
+    }
+    if(!sp.classList.contains('out'))requestAnimationFrame(loop);
+  }
+  loop();
+  function openEye(){if(opened)return;opened=true;eLid.style.transition='opacity 1.5s cubic-bezier(0.25,1,0.5,1)';eLid.style.opacity='0';setTimeout(()=>document.getElementById('s-title').classList.add('v'),650);setTimeout(()=>{document.getElementById('s-sub').classList.add('v');document.getElementById('s-div').classList.add('v');},900);setTimeout(()=>document.getElementById('s-desc').classList.add('v'),1400);setTimeout(()=>document.getElementById('s-arabic').classList.add('v'),1800);setTimeout(()=>document.getElementById('s-hint').classList.add('v'),2300);}
+  sp.addEventListener('click',()=>{if(!opened){openEye();return;}startAmb();eLid.style.transition='opacity 0.06s';eLid.style.opacity='1';setTimeout(()=>{sp.classList.add('out');setTimeout(()=>{sp.style.display='none';startTest();},1700);},120);});
+  setTimeout(openEye,900);
+})();
+
+/* ══════════════════════════════════════════════════
+   THE 70 QUESTIONS — Moroccan spiritual diagnosis
+   7 categories × 10 questions
+   Categories: 3ayn, jinn, s7r, lqrin, lhyaba, lmss, roo7
+══════════════════════════════════════════════════ */
+const TOPICS={
+  ayn:    {en:"The Evil Eye",    ar:"العين",      color:"#1a7a7a"},
+  jinn:   {en:"Jinn Presence",   ar:"الجن",       color:"#2a5a8a"},
+  s7r:    {en:"Black Magic",     ar:"السحر",      color:"#6a1a4a"},
+  qrin:   {en:"The Qarin",       ar:"القرين",     color:"#3a2a6a"},
+  hyaba:  {en:"Spiritual Fear",  ar:"الهيابة",    color:"#1a5a3a"},
+  lmss:   {en:"The Touch",       ar:"اللمس",      color:"#6a3a1a"},
+  roo7:   {en:"The Soul",        ar:"الروح",      color:"#4a4a1a"},
+};
+
+// Faqih comments — shown before questions, 1 per block of 10
+const FAQIH_COMMENTS=[
+  "Sit. Don't move. I need to see your face clearly.",
+  "The eyes don't lie. Answer slowly.",
+  "I've seen this before. Keep going.",
+  "You hesitate. That itself tells me something.",
+  "We are getting to the deeper part now.",
+  "Don't be afraid of the question. Be afraid of the silence before it.",
+  "Almost done. The hardest questions are always last."
+];
+
+const ALL_Q=[
+  // 3AYN (Evil Eye)
+  {q:"People often compliment you right before something goes wrong.",ar:"الناس كيمدحوك قبل ما يوقع شي خايب",cat:"ayn",type:"yn",w:1.8},
+  {q:"You've had a sudden headache that vanished without explanation.",ar:"عندك صداع جاء وراح بلا سبب",cat:"ayn",type:"yn",w:1.5},
+  {q:"Your most successful periods were followed by unexpected collapse.",ar:"نجاحاتك دايما تعقبها صعوبات فجأة",cat:"ayn",type:"yn",w:1.7},
+  {q:"You feel drained after being in a room full of people who look at you.",ar:"تحس بالتعب من كثرة النظرات عليك",cat:"ayn",type:"yn",w:1.6},
+  {q:"Animals — especially cats — behave strangely around you.",ar:"الحيوانات كتتصرف بغرابة حداك",cat:"ayn",type:"yn",w:1.4},
+  {q:"How often do things break or malfunction in your hands?",cat:"ayn",type:"3",opts:["Constantly — more than normal","Occasionally, but noticeably","Rarely"],w:[1.8,1.2,0.4]},
+  {q:"You sometimes feel someone is watching you even in an empty room.",ar:"تحس بنظرة عليك حتى وانت وحدك",cat:"ayn",type:"yn",w:1.6},
+  {q:"Your energy changes dramatically depending on who is in the room.",ar:"طاقتك تتغير حسب الناس اللي حداك",cat:"ayn",type:"yn",w:1.5},
+  {q:"People close to you have commented that you look different — pale, tired — for no reason.",cat:"ayn",type:"yn",w:1.7},
+  {q:"You've had luck that vanished the moment you spoke about it.",ar:"كان عندك حظ راح من يوم ما تكلمت عليه",cat:"ayn",type:"yn",w:1.9},
+
+  // JINN
+  {q:"You've heard your name called when no one was there.",ar:"سمعت اسمك وما كان حتى واحد",cat:"jinn",type:"yn",w:2.0},
+  {q:"Certain places make you feel unwelcome — a pressure, a coldness.",ar:"كاين بلاصات تحس فيها بحاجة غريبة",cat:"jinn",type:"yn",w:1.7},
+  {q:"You've seen movement in your peripheral vision that disappears when you look directly.",cat:"jinn",type:"yn",w:1.8},
+  {q:"Old houses, ruins, or water at night make you deeply uneasy.",ar:"الدور القديمة والماء بالليل يخوفوك",cat:"jinn",type:"yn",w:1.5},
+  {q:"You've woken up unable to move — fully conscious but paralyzed.",ar:"فقت من النوم وما قدرتيش تتحرك",cat:"jinn",type:"yn",w:2.2},
+  {q:"What happens at the edges of your sleep?",cat:"jinn",type:"3",opts:["Voices or whispers I can't understand","A presence near the bed or door","Nothing unusual — I sleep deeply"],w:[2.0,1.8,0.3]},
+  {q:"You've had the same nightmare multiple times — the same location, the same feeling.",ar:"كتحلم بنفس الحلم الكابوس مرات",cat:"jinn",type:"yn",w:1.9},
+  {q:"You feel different at night than during the day — more alert, more exposed.",ar:"بالليل تحس بنفسك مختلف",cat:"jinn",type:"yn",w:1.6},
+  {q:"A specific room or corner in your home feels different from the rest.",ar:"كاين بلاصة فدارك حاستها بغرابة",cat:"jinn",type:"yn",w:1.7},
+  {q:"Children or animals have refused to enter a space that felt normal to you.",cat:"jinn",type:"yn",w:1.8},
+
+  // S7R (Black Magic)
+  {q:"A relationship that was strong collapsed suddenly with no logical explanation.",ar:"علاقة مزيانة راحت بلا سبب واضح",cat:"s7r",type:"yn",w:1.9},
+  {q:"You've found something unusual — tied cloth, pins, powder — near your belongings.",ar:"لقيتي شي غريب قرب حوايجك",cat:"s7r",type:"yn",w:2.5},
+  {q:"You feel like someone actively wants to see you fail.",ar:"تحس بلي واحد كيبغي تفشل",cat:"s7r",type:"yn",w:1.6},
+  {q:"Your health, finances, or relationships deteriorate in cycles — as if something resets.",cat:"s7r",type:"yn",w:1.8},
+  {q:"You've been in a place where someone gave you food or drink and felt strange afterward.",ar:"شربتي أو كليتي عند ناس وحسيتي بغرابة",cat:"s7r",type:"yn",w:2.0},
+  {q:"How do you feel in your own home?",cat:"s7r",type:"3",opts:["Often heavy, suffocating, without reason","Sometimes tense — like something is wrong","Generally comfortable and safe"],w:[2.0,1.3,0.2]},
+  {q:"You've had unexplained physical pain that doctors cannot diagnose.",ar:"عندك ألام ما لقاولها الأطباء سبب",cat:"s7r",type:"yn",w:1.7},
+  {q:"Someone in your life changed their behavior toward you completely overnight.",ar:"واحد من الناس تغير عليك فجأة بدون سبب",cat:"s7r",type:"yn",w:1.5},
+  {q:"You've been unable to move forward in life despite all efforts — as if blocked.",ar:"تحس بلي مسدود فحياتك رغم كل شي",cat:"s7r",type:"yn",w:2.1},
+  {q:"You sometimes smell something — incense, burning, something sweet — with no source.",ar:"كتشم حاجة ما كاين مصدرها",cat:"s7r",type:"yn",w:2.0},
+
+  // QRIN (The Twin Jinn)
+  {q:"You often feel like there is another voice in your head — not yours.",ar:"تحس بلي كاين صوت آخر فراسك",cat:"qrin",type:"yn",w:2.1},
+  {q:"You've acted in ways that surprised you — as if something else took over briefly.",ar:"تصرفتي بطريقة مفاجأة حتى ليك",cat:"qrin",type:"yn",w:1.9},
+  {q:"You sometimes feel observed from inside — not outside.",cat:"qrin",type:"yn",w:2.0},
+  {q:"You've talked to yourself and received — or felt — an answer.",ar:"تكلمتي معك وحسيتي بجواب",cat:"qrin",type:"yn",w:1.8},
+  {q:"Your instincts arrive before any logical thought — as if already known.",ar:"حسك كيجي قبل ما تفكر",cat:"qrin",type:"yn",w:1.4},
+  {q:"What describes your inner life best?",cat:"qrin",type:"3",opts:["Two sides pulling in different directions","A presence I have learned to live with","A single, unified inner voice"],w:[2.0,1.7,0.3]},
+  {q:"You've dreamed of yourself — watching yourself — from the outside.",ar:"حلمتي بنفسك وانت كتشوف روحك",cat:"qrin",type:"yn",w:1.9},
+  {q:"You sometimes feel emotions that don't belong to your current situation.",ar:"تحس بمشاعر ما تتناسبش مع وضعك",cat:"qrin",type:"yn",w:1.7},
+  {q:"You've had moments of certainty about something that turned out to be correct — impossibly so.",cat:"qrin",type:"yn",w:1.5},
+  {q:"There are things you know but cannot explain how you know them.",ar:"كاين حاجات تعرفهم بلا ما تعرف كيف",cat:"qrin",type:"yn",w:1.6},
+
+  // HYABA (Spiritual Fear)
+  {q:"You feel fear in certain places with no rational explanation.",ar:"تخاف من بعض البلايص بدون سبب",cat:"hyaba",type:"yn",w:1.6},
+  {q:"Darkness makes you feel something is present — not just an absence of light.",ar:"الضلام يحسسك بوجود شي",cat:"hyaba",type:"yn",w:1.7},
+  {q:"You avoid mirrors at night.",ar:"كتهرب من المرايا بالليل",cat:"hyaba",type:"yn",w:1.8},
+  {q:"Certain natural sounds — wind, water — feel like they are meant for you specifically.",cat:"hyaba",type:"yn",w:1.5},
+  {q:"You've refused to enter a place because something felt wrong — and later discovered why.",ar:"رفضتي تدخل بلاصة وتبين أنك كنت حق",cat:"hyaba",type:"yn",w:1.9},
+  {q:"How do you experience threshold moments — entering a new house, a new place?",cat:"hyaba",type:"3",opts:["I feel it immediately — something shifts","I observe carefully before settling","I feel nothing unusual"],w:[1.8,1.3,0.3]},
+  {q:"You always feel more comfortable with your back against a wall.",ar:"كتحب تجلس وظهرك للحيط",cat:"hyaba",type:"yn",w:1.4},
+  {q:"You've cancelled plans because of a feeling — not a thought — and been right.",ar:"ألغيتي شي بسبب حاسة ماشي تفكير",cat:"hyaba",type:"yn",w:1.6},
+  {q:"Graveyards feel familiar rather than frightening.",ar:"المقبرة تحسها مألوفة مش مخوفة",cat:"hyaba",type:"yn",w:1.7},
+  {q:"You feel the spiritual weight of certain objects — old things, inherited things.",ar:"تحس بثقل روحي في بعض الأشياء القديمة",cat:"hyaba",type:"yn",w:1.5},
+
+  // LMSS (The Touch — spiritual interference with body)
+  {q:"You've had physical symptoms that appeared and disappeared without medical explanation.",ar:"أعراض جسدية جات وراحت بلا سبب طبي",cat:"lmss",type:"yn",w:1.9},
+  {q:"You feel sudden cold in one specific part of your body — not all over.",ar:"تحس ببرد فجأة في بلاصة واحدة من جسمك",cat:"lmss",type:"yn",w:2.0},
+  {q:"You've felt something touch you when nothing was there.",ar:"حسيتي بلمسة وما كان والو",cat:"lmss",type:"yn",w:2.3},
+  {q:"You're often exhausted for no reason — as if energy is being taken from you.",ar:"كتحس بالتعب بدون سبب، بحال شي كيسرق طاقتك",cat:"lmss",type:"yn",w:1.8},
+  {q:"Your appetite or sleep changed dramatically after a specific event you can't explain.",cat:"lmss",type:"yn",w:1.7},
+  {q:"How does your body respond in spiritually charged places?",cat:"lmss",type:"3",opts:["Chills, nausea, or sudden weakness","A strange alertness or agitation","Nothing physical — I feel normal"],w:[2.1,1.6,0.2]},
+  {q:"You've had the sensation of pressure on your chest — especially at night.",ar:"تحس بضغط على صدرك خاصة بالليل",cat:"lmss",type:"yn",w:2.0},
+  {q:"Your mood changes completely when you enter certain buildings.",ar:"مزاجك يتغير كليا في بعض الأماكن",cat:"lmss",type:"yn",w:1.6},
+  {q:"You carry certain objects — a stone, a ring, something inherited — because they feel protective.",ar:"كتحمل شي معك تحس بلي كيحميك",cat:"lmss",type:"yn",w:1.4},
+  {q:"You've lost something valuable and found it in a place you already looked.",ar:"فقدتي شي ولقيتيه في بلاصة شفتيها من قبل",cat:"lmss",type:"yn",w:1.5},
+
+  // ROO7 (The Soul — spiritual state)
+  {q:"You've felt, at least once, that you were not entirely inside your own body.",ar:"حسيتي مرة بلي ماشي مسكن فجسمك بالكامل",cat:"roo7",type:"yn",w:2.0},
+  {q:"You find it difficult to stay present — as if part of you is always elsewhere.",ar:"صعب عليك تكون حاضر بالكامل",cat:"roo7",type:"yn",w:1.8},
+  {q:"After intense spiritual or emotional experiences, you need days to feel yourself again.",cat:"roo7",type:"yn",w:1.6},
+  {q:"You've prayed or recited something sacred and felt an immediate, unusual calm.",ar:"قرأتي شي مقدس وحسيتي بهدوء غير عادي فورا",cat:"roo7",type:"yn",w:1.5},
+  {q:"You sometimes feel that your soul is heavier than it should be.",ar:"تحس بلي روحك أثقل مما ينبغي",cat:"roo7",type:"yn",w:1.9},
+  {q:"What is your relationship with sacred protection?",cat:"roo7",type:"3",opts:["I feel I need it constantly — something is always wrong","I use it occasionally, when I feel threatened","I don't think about it much"],w:[2.0,1.3,0.4]},
+  {q:"You've felt, in certain moments, the presence of something ancient — not threatening, just vast.",cat:"roo7",type:"yn",w:1.6},
+  {q:"Water — rivers, ocean, rain — affects your spiritual state more than it should.",ar:"الماء كيأثر في حالتك الروحية أكثر من اللازم",cat:"roo7",type:"yn",w:1.5},
+  {q:"You've had a moment where time stopped — where everything felt too real or not real at all.",cat:"roo7",type:"yn",w:1.7},
+  {q:"You feel watched — not by people, but by something older.",ar:"تحس بنظرة عليك، مش من الناس، من شي أقدم",cat:"roo7",type:"yn",w:2.1},
+];
+
+// Shuffle within cats
+function shuffle(qs){
+  const bc={};qs.forEach(q=>{if(!bc[q.cat])bc[q.cat]=[];bc[q.cat].push(q);});
+  const order=['ayn','jinn','s7r','qrin','hyaba','lmss','roo7'];
+  const r=[];
+  order.forEach(cat=>{const a=bc[cat]||[];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}r.push(...a);});
+  return r;
+}
+const QUESTIONS=shuffle(ALL_Q);
+
+// Max scores
+const catMax={};
+ALL_Q.forEach(q=>{catMax[q.cat]=(catMax[q.cat]||0)+(q.type==='yn'?q.w:Math.max(...q.w));});
+function getMaxTotal(){return ALL_Q.reduce((s,q)=>s+(q.type==='yn'?q.w:Math.max(...q.w)),0);}
+
+let qIdx=0,score=0,catScores={ayn:0,jinn:0,s7r:0,qrin:0,hyaba:0,lmss:0,roo7:0};
+
+function updateProgress(){
+  const pct=(qIdx/70)*100;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-num').textContent=qIdx+' / 70';
+  const maxT=getMaxTotal();
+  const aPct=Math.min(100,Math.round((score/maxT)*100));
+  document.getElementById('aff-fill').style.width=aPct+'%';
+  setLevel(aPct);
+  if(aPct>50) document.getElementById('card').classList.add('afflicted');
+  document.getElementById('cur-dot').style.background=aPct>60?'rgba(201,169,110,0.8)':'var(--teal-b)';
+}
+
+function showFaqihComment(qIdx){
+  const commentIdx=Math.floor(qIdx/10);
+  if(qIdx%10===0&&commentIdx<FAQIH_COMMENTS.length){
+    const fc=document.getElementById('faqih-comment');
+    fc.textContent=FAQIH_COMMENTS[commentIdx];
+    fc.classList.add('show');
+    setTimeout(()=>fc.classList.remove('show'),4000);
+  }
+}
+
+function showQ(idx){
+  if(idx>=70){showReveal();return;}
+  const Q=QUESTIONS[idx];
+  const topic=TOPICS[Q.cat];
+
+  showFaqihComment(idx);
+
+  document.getElementById('h-topic').textContent=topic.en;
+  document.getElementById('h-topic').style.color=topic.color;
+  document.getElementById('q-badge').textContent=`Question ${String(idx+1).padStart(2,'0')}`;
+
+  const qEl=document.getElementById('q-text');
+  qEl.style.opacity='0';
+  setTimeout(()=>{
+    qEl.textContent=Q.q;qEl.style.transition='opacity 0.3s';qEl.style.opacity='1';
+    const arEl=document.getElementById('q-arabic');
+    if(Q.ar){arEl.textContent=Q.ar;arEl.classList.add('show');}
+    else{arEl.classList.remove('show');}
+  },180);
+
+  const optsEl=document.getElementById('opts');
+  const ynEl=document.getElementById('yn-wrap');
+  optsEl.innerHTML='';
+
+  if(Q.type==='yn'){
+    optsEl.style.display='none';ynEl.style.display='flex';
+    document.getElementById('yn-yes').onclick=()=>answer(Q,true);
+    document.getElementById('yn-no').onclick=()=>answer(Q,false);
+  } else {
+    ynEl.style.display='none';optsEl.style.display='flex';
+    const L=['A','B','C'];
+    Q.opts.forEach((opt,i)=>{
+      const el=document.createElement('div');el.className='opt';
+      el.innerHTML=`<span class="opt-l">${L[i]}</span><span class="opt-t">${opt}</span>`;
+      el.onclick=()=>answer(Q,i);optsEl.appendChild(el);
+    });
+  }
+}
+
+function answer(Q,val){
+  playClick();
+  let add=0;
+  if(Q.type==='yn'){if(val===true)add=Q.w;}
+  else{add=Q.w[val];}
+  score+=add;catScores[Q.cat]=(catScores[Q.cat]||0)+add;
+
+  const maxT=getMaxTotal();
+  const aPct=(score/maxT)*100;
+  if(aPct>45&&Math.random()<0.12)playW();
+  if(aPct>65&&Math.random()<0.08)flashTeal();
+  if(qIdx%10===9)playW();
+
+  qIdx++;updateProgress();
+  setTimeout(()=>showQ(qIdx),220);
+}
+
+/* ══════════════════════════════════════
+   VERDICT ENGINE — Moroccan spiritual
+══════════════════════════════════════ */
+const VERDICTS={
+  clean:{
+    en:"An Untouched Soul",ar:"روح سليمة",
+    color:"#1a9a5a",
+    sub:"الحمد لله",
+    what:"The Faqih sees no active affliction. Your aura is closed, your spiritual barriers intact. You have either been well-protected your entire life, or you have not yet faced what tests the soul.",
+    signs:["Your energy is self-contained","You haven't been targeted — yet","Your threshold sensitivity is low — a blessing, or a blindness"],
+    remedy:"No remedy required. Recite Al-Fatiha at sunrise. Burn a little frankincense on Thursdays. Keep it that way.",
+    remedyAr:"لا علاج مطلوب. اقرأ الفاتحة عند الشروق.",
+    warning:"The cleanest souls are often the ones the unseen most desires."
+  },
+  trace:{
+    en:"A Trace Remains",ar:"آثار موجودة",
+    color:"#c9a96e",
+    sub:"كاين شي — مش واضح بعد",
+    what:"Something has passed through you — or near you. It did not settle, but it left marks. The Faqih sees disturbances at the edges: a blocked path, a recurring heaviness, a door that never fully closes.",
+    signs:["Intermittent energy loss without cause","Small misfortunes that cluster around specific times","A sense of being followed — not by people"],
+    remedy:"Burn frankincense and sidr leaves in your home on Friday night. Recite Al-Kursi before sleep for 40 nights. Wash with water and salt.",
+    remedyAr:"دخن عود وسدر ليلة الجمعة. اقرأ آية الكرسي ٤٠ ليلة.",
+    warning:"Traces become wounds if left unattended."
+  },
+  ayn:{
+    en:"The Evil Eye",ar:"مصاب بالعين",
+    color:"#1a7a7a",
+    sub:"العين حق",
+    what:"Someone's gaze — loaded with envy or desire — has entered your field and disrupted it. The 3ayn is the oldest affliction in the Maghreb. It does not require malice. A mother's proud look can carry it. A stranger's admiration can carry it. What carries it is intensity.",
+    signs:["Your best periods followed by sudden collapse","Unexplained physical symptoms — headaches, nausea, fatigue","Luck that vanishes the moment you speak of it","Animals and children reacting to your presence unusually"],
+    remedy:"Find a woman who knows the 3ayn ritual. She will read over water and pour it. Until then: do not speak of your successes. Do not show what you value. Wear silver.",
+    remedyAr:"روح لواحدة تقرأ على الماء. ما تبراش على نجاحاتك. البس الفضة.",
+    warning:"The eye that is on you does not know it is there."
+  },
+  jinn:{
+    en:"A Jinn Walks With You",ar:"جني مرافق",
+    color:"#2a5a8a",
+    sub:"مش وحدك",
+    what:"This is not possession — not yet, perhaps not ever. A jinn has become aware of you. This happens to those who frequent liminal spaces: between sleep and waking, old buildings, bodies of water at night. The jinn does not necessarily wish you harm. But it has noticed you, and you have noticed it back.",
+    signs:["Voices or names called in empty rooms","Paralysis at the edge of sleep","Specific locations that feel inhabited","Dreams of the same place, repeated"],
+    remedy:"Stop visiting places at night where water collects. Recite Surah Al-Jinn. Burn incense at your doorstep at sunset. If you have been speaking to it — stop.",
+    remedyAr:"اقرأ سورة الجن. دخن على باب الدار عند الغروب. إذا كنت تتكلم معه — وقف.",
+    warning:"They return to those who are curious about them."
+  },
+  s7r:{
+    en:"Black Magic Was Worked Against You",ar:"مسحور",
+    color:"#8a1a5a",
+    sub:"شي عمل عليك",
+    what:"The s7r does not ask permission. Someone — with knowledge, with intention, with access — created something against you. The signs are in the patterns: doors that close, paths that block, relationships that shatter without logic. This is not your failure. But it is your problem to undo.",
+    signs:["A specific relationship that collapsed without reason","Found objects near your belongings","Being blocked in life despite all efforts","Cycles of destruction that repeat every few years"],
+    remedy:"Go to a trusted faqih — not someone who advertises. Bring something personal. He will read and you will need patience. Before that: do not eat food prepared by those you don't trust. Change the positions of furniture in your bedroom.",
+    remedyAr:"روح لفقيه موثوق. جيب شي شخصي. ما تاكلش عند الناس اللي ما تثق بهم.",
+    warning:"The person who worked it may be someone you greet every day."
+  },
+  qrin:{
+    en:"Your Qarin Has Awakened",ar:"القرين صحا",
+    color:"#5a2a8a",
+    sub:"الصاحب الثاني",
+    what:"Every soul is born with a Qarin — a twin of the unseen world, bound to you from birth. Most people live their lives without ever becoming aware of theirs. Yours has awakened. This can be a source of extraordinary perception — or extraordinary confusion. The Qarin knows everything you know. It has been with you since before you could speak.",
+    signs:["A second voice that thinks differently from you","Acting in ways that surprised yourself","Dreaming of yourself from the outside","Emotions that don't belong to your situation"],
+    remedy:"Acknowledge it — but do not engage it. Recite before sleep: 'I seek refuge in Allah from the cursed Shaytan.' Do not argue with the thoughts that feel like they come from elsewhere.",
+    remedyAr:"اعترف بوجوده لكن ما تكلمهش. اقرأ أعوذ بالله قبل النوم.",
+    warning:"The Qarin knows your weaknesses better than you do."
+  },
+  lmss:{
+    en:"The Touch Has Reached You",ar:"اللمس وصل",
+    color:"#8a4a1a",
+    sub:"لمسك شي",
+    what:"Al-Lmss is the direct interference of the unseen with the body. It is not s7r — it is more immediate, more physical. Something has touched your energy body, not through a spell, but through proximity. You have been in a place, or near a person, through whom something passed into you.",
+    signs:["Unexplained physical symptoms — localized cold, pressure on chest","Feeling touched when alone","Exhaustion not relieved by sleep","Body reacting strongly to spiritually charged places"],
+    remedy:"Perform a full ghusl with water that has been read over. Burn wild rue (شيبة) and pass the smoke over your body. Stay away from old buildings at night for 40 days.",
+    remedyAr:"اغتسل بماء مقروء عليه. دخن بالشيبة على جسمك. ابعد على الدور القديمة ٤٠ يوم.",
+    warning:"What touched you can touch you again if you return to the same place."
+  },
+  roo7:{
+    en:"Your Soul Is Unmoored",ar:"الروح مفصولة",
+    color:"#4a6a1a",
+    sub:"الروح مش في محلها",
+    what:"This is the rarest verdict and the most serious. Not possession, not a spell — but a fracture in the soul's attachment to the body. You have been through something that cost you more than you know. The soul retreats. It watches from a distance. The body continues, but something essential has been away for a long time.",
+    signs:["Feeling outside your own body","Emotions that feel borrowed","Exhaustion that sleep cannot fix","The sense that part of you is missing"],
+    remedy:"You need someone who does Ruqya — not just reading, but presence. Rest near water. Sleep at sunset when possible. Avoid noise. Your soul is returning, but it needs silence to find the way back.",
+    remedyAr:"راحتيج لشخص يرقيك. ارتاح قرب الماء. نوم عند الغروب. روحك راجعة، هي محتاجة هدوء.",
+    warning:"The unmoored soul is open to everything the anchored soul repels."
+  }
+};
+
+function getVerdict(){
+  const maxT=getMaxTotal();
+  const totalPct=(score/maxT)*100;
+
+  if(totalPct<20) return 'clean';
+
+  // Find dominant category
+  let maxCat='ayn',maxVal=0;
+  Object.keys(catScores).forEach(cat=>{
+    const pct=catMax[cat]>0?(catScores[cat]/catMax[cat])*100:0;
+    if(pct>maxVal){maxVal=pct;maxCat=cat;}
+  });
+
+  if(totalPct<35) return 'trace';
+  if(maxVal<40) return 'trace';
+
+  return maxCat;
+}
+
+function showReveal(){
+  document.getElementById('q-wrap').style.display='none';
+  document.getElementById('opts').style.display='none';
+  document.getElementById('yn-wrap').style.display='none';
+  document.getElementById('faqih-comment').classList.remove('show');
+
+  flashTeal();playJ();
+  setTimeout(()=>playW(),900);
+
+  const vKey=getVerdict();
+  const V=VERDICTS[vKey];
+  const maxT=getMaxTotal();
+  const totalPct=Math.min(100,Math.round((score/maxT)*100));
+
+  document.getElementById('verdict-arabic').textContent=V.ar;
+  document.getElementById('verdict-title').textContent=V.en;
+  document.getElementById('verdict-title').style.color=V.color;
+  document.getElementById('verdict-sub').textContent=V.sub;
+  document.getElementById('verdict-sub').style.color=V.color;
+  document.getElementById('what-text').textContent=V.what;
+  document.getElementById('remedy-text').textContent=V.remedy;
+  document.getElementById('remedy-arabic').textContent=V.remedyAr;
+  document.getElementById('v-warning').textContent=V.warning;
+
+  // Signs
+  const signsList=document.getElementById('signs-list');
+  signsList.innerHTML='';
+  V.signs.forEach(sign=>{
+    const row=document.createElement('div');row.className='sign-row';
+    row.innerHTML=`<span class="sign-mark">◆</span><span class="sign-text">${sign}</span>`;
+    signsList.appendChild(row);
+  });
+
+  // Header update
+  document.getElementById('h-dot').style.cssText=`background:${V.color};box-shadow:0 0 12px ${V.color}`;
+  document.getElementById('h-name').style.color=V.color;
+  document.getElementById('h-name').textContent='The Verdict';
+  document.getElementById('h-topic').textContent=V.ar;
+  document.getElementById('h-topic').style.color=V.color;
+
+  document.getElementById('card').classList.add('afflicted');
+  document.getElementById('reveal').classList.add('show');
+}
+
+function startTest(){
+  qIdx=0;score=0;catScores={ayn:0,jinn:0,s7r:0,qrin:0,hyaba:0,lmss:0,roo7:0};
+  document.getElementById('q-wrap').style.display='';
+  document.getElementById('reveal').classList.remove('show');
+  document.getElementById('card').classList.remove('afflicted');
+  document.getElementById('h-dot').style.cssText='';
+  document.getElementById('h-name').style.color='';
+  document.getElementById('h-name').textContent='The Faqih';
+  document.getElementById('cur-dot').style.background='var(--teal-b)';
+  document.getElementById('shell').style.display='flex';
+  setLevel(0);updateProgress();showQ(0);
+}
+
+document.getElementById('btn-restart').addEventListener('click',startTest);
+document.getElementById('btn-share').addEventListener('click',()=>{
+  const v=document.getElementById('verdict-title').textContent;
+  const ar=document.getElementById('verdict-arabic').textContent;
+  const w=document.getElementById('v-warning').textContent;
+  navigator.clipboard.writeText(`🩸 The Faqih's Verdict — Sijjin Gate\n\n${v} — ${ar}\n\n"${w}"\n\nsijjin.gate`).catch(()=>{});
+  const btn=document.getElementById('btn-share');btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='Copy Verdict 🩸',2200);
+});
+</script>
+</body>
+</html>
